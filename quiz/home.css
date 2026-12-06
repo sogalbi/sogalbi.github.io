@@ -1,0 +1,236 @@
+/* 이지파크 문제 풀기 — 서비스 소개(첫 화면).
+   색·글꼴·단추·시험지 조각(.opt .oxb .why .refs)과 크기 단계·모서리·그림자·유리 값은 quiz.css 것을 그대로 쓴다 — 소개에 보이는 것이 곧 푸는 화면이다.
+   기억에 남길 한 가지: 사진 위에 놓인 시험지 한 장. 방문자가 바로 답을 고르면 빨간 펜 동그라미가 그려진다.
+   그 밖의 꾸밈은 덜어 낸다(docs/디자인_기준.md 「덜어 내기 검수」): 제목을 되풀이하는 머리말, 상자 안의 상자, 내려가며 나타나는 움직임은 쓰지 않는다.
+   시니어 기준(큰 글자·48px 이상 누름 영역·또렷한 대비)은 그대로. */
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body.lp{background:var(--paper);--gutter:18px}
+@media (min-width:980px){body.lp{--gutter:clamp(24px,4vw,56px)}}
+.lp h1,.lp h2,.lp h3{text-wrap:balance}
+
+/* ---------- 위 메뉴: 사진 위에서는 비치고, 내려가면 유리 띠(quiz.css 의 유리 규칙) ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:14px;padding:calc(10px + env(safe-area-inset-top)) var(--gutter) 10px;color:#fff;transition:background-color .2s}
+.nav nav{display:none}
+.nav nav a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:var(--r-pill);color:#fff;text-decoration:none;font-weight:500;font-size:.94rem}
+.nav nav a:hover{background:rgba(255,255,255,.14)}
+.nav .nav-cta{width:auto;margin-left:auto;min-height:48px;padding:6px 22px;font-size:.94rem}
+@media (min-width:980px){
+  .nav{padding-top:14px;padding-bottom:14px}
+  .nav nav{display:flex;gap:2px;margin-left:auto}
+  .nav .nav-cta{margin-left:10px}
+}
+
+/* ---------- 머리: 사진 + 시험지 한 장 + 푸는 방법 고르기 ---------- */
+/* 휴대폰: 사진은 글이 놓이는 위쪽에만 깔고 아래는 짙은 녹색으로 잦아든다(긴 화면에 사진을 늘여 흐려지지 않게). PC: 화면 가득, 고르기 띠까지 첫 화면에. */
+.lp-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;color:#fff;background:var(--pine);padding-top:calc(104px + env(safe-area-inset-top))}
+.lp-hero::before,.lp-hero::after{content:"";position:absolute;left:0;right:0;top:0;height:660px}
+/* 사진의 왼쪽(하늘·나무·잔디)만 쓴다 — 오른쪽의 깃대가 시험지 뒤로 걸려 보이지 않게 */
+.lp-hero::before{z-index:-2;background:url(img/cover.jpg) 18% 50%/cover no-repeat}
+.lp-hero::after{z-index:-1;background:linear-gradient(180deg,rgba(5,22,14,.6) 0%,rgba(5,22,14,.4) 22%,rgba(5,22,14,.5) 52%,rgba(11,43,30,.9) 84%,#0b2b1e 100%)}
+.hero-in{display:grid;gap:40px;width:100%;max-width:calc(1180px + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter) 30px}
+.hero-copy,.try-wrap{animation:rise .5s ease both}
+.try-wrap{position:relative;min-width:0;animation-delay:.12s}
+/* 시험지 한 장 뒤에 두 장이 더 겹쳐 있다 — 문제가 더 있다는 뜻. 글이 있는 앞 장은 반듯하게 둔다 */
+.try-wrap::before,.try-wrap::after{content:"";position:absolute;inset:0;border-radius:var(--r-lg);background:#efe8d6;box-shadow:var(--shadow-lift)}
+.try-wrap::before{transform:rotate(1.3deg) translate(3px,7px)}
+.try-wrap::after{background:#f6f1e2;transform:rotate(-.9deg) translate(-2px,4px);box-shadow:var(--shadow)}
+.lp-hero h1{margin:14px 0;font:900 clamp(2rem,9.6vw,2.6rem)/1.2 var(--serif);letter-spacing:-.04em;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.lp-hero .lead{font-size:1.08rem;line-height:1.62;max-width:29em;margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:20px;font-size:.86rem;font-weight:500}
+.chips li{display:inline-flex;align-items:center;gap:8px}
+.chips li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sun);flex:none}
+/* 사진 표시는 사진 위에 둔다 — 휴대폰은 사진이 보이는 위쪽, PC 는 사진 오른쪽 아래(고르기 띠 바로 위) */
+.lp-hero>.stock{position:absolute;top:calc(72px + env(safe-area-inset-top));right:var(--gutter);margin:0}
+
+.try{position:relative;z-index:1;min-width:0;padding:30px 18px 20px;border-radius:var(--r-lg);background:var(--card);color:var(--ink);box-shadow:var(--shadow);background-image:repeating-linear-gradient(transparent 0 39px,rgba(233,226,207,.7) 39px 40px)}
+.try-tab{position:absolute;top:-17px;left:18px;display:inline-flex;align-items:center;min-height:34px;padding:0 15px;border-radius:var(--r-pill);background:var(--flag);color:#fff;font-weight:700;font-size:.86rem}
+.try .q{font-size:1.32rem;margin-bottom:18px}
+.try .qn{font:900 1.46rem/1 var(--serif);vertical-align:0}
+.try .oxb{min-height:128px}
+.try .why{margin-top:20px;padding:18px 16px;box-shadow:none}
+.after{display:grid;gap:10px;margin-top:18px}
+
+/* 푸는 방법 고르기 — 머리 사진의 맨 아래에 붙는 띠. 네 가지가 곧 푸는 화면의 네 입구다 */
+.ways{display:grid;grid-template-columns:1fr 1fr}
+.ways a{position:relative;display:block;min-height:104px;padding:18px 34px 20px 18px;color:#fff;text-decoration:none;border-top:1px solid rgba(255,255,255,.16);border-left:1px solid rgba(255,255,255,.16)}
+.ways a:nth-child(odd){border-left:0}
+.ways a::after{content:"";position:absolute;right:18px;top:26px;width:9px;height:9px;border-top:2.5px solid var(--sun);border-right:2.5px solid var(--sun);transform:rotate(45deg);transition:transform .15s}
+.ways b{display:block;font:700 1.2rem/1.3 var(--serif);letter-spacing:-.025em}
+.ways span{display:block;margin-top:6px;font-size:.86rem;line-height:1.45;opacity:.9}
+@media (hover:hover){
+  .ways a:hover b{color:var(--sun)}
+  .ways a:hover::after{transform:translateX(3px) rotate(45deg)}
+}
+
+@media (min-width:980px){
+  .lp-hero{min-height:min(100vh,880px);padding-top:136px}
+  .lp-hero::before,.lp-hero::after{height:auto;bottom:0}
+  .lp-hero::before{background-size:172% auto;background-position:0% 62%}
+  .lp-hero::after{background:linear-gradient(180deg,rgba(5,22,14,.46) 0%,rgba(5,22,14,0) 24%,rgba(5,22,14,0) 60%,rgba(5,22,14,.7) 100%),linear-gradient(97deg,rgba(5,22,14,.78) 0%,rgba(5,22,14,.52) 38%,rgba(5,22,14,.12) 72%,rgba(5,22,14,.02) 100%)}
+  .hero-in{flex:1;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center;padding-bottom:28px}
+  .try-wrap::before{transform:rotate(2.4deg) translate(8px,10px)}
+  .try-wrap::after{transform:rotate(-1.5deg) translate(-5px,5px)}
+  .lp-hero h1{font-size:clamp(2.6rem,4.6vw,3.8rem)}
+  .lp-hero .lead{font-size:1.2rem}
+  .hero-copy .btn{display:inline-flex;width:auto;min-width:260px;padding:10px 34px}
+  .try{padding:38px 30px 28px}
+  .try-tab{left:30px}
+  .try .q{font-size:1.46rem}
+  .lp-hero>.stock{position:static;width:100%;max-width:calc(1180px + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter) 10px}
+  /* 사진 위에 얹힌 유리 띠 — 사진이 띠 뒤로 이어져 보이고 글자는 또렷하게. 흐림을 못 쓰는 브라우저는 짙은 바탕 */
+  .ways{grid-template-columns:repeat(4,1fr);padding:0 max(var(--gutter),calc((100% - 1180px) / 2));background:rgba(7,28,19,.74);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+  .ways a{min-height:0;padding:26px 44px 28px 26px;border-top:0}
+  .ways a:nth-child(odd){border-left:1px solid rgba(255,255,255,.16)}
+  .ways a:first-child{border-left:0;padding-left:0}
+  .ways a::after{right:26px;top:34px}
+  .ways b{font-size:1.32rem}
+  @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+    .ways{background:rgba(7,28,19,.44);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+  }
+}
+
+/* ---------- 구역 공통 ---------- */
+.sec{padding:64px var(--gutter)}
+.sec-in{max-width:1120px;margin:0 auto}
+.sec h2{font:900 clamp(1.8rem,3.5vw,2.6rem)/1.26 var(--serif);letter-spacing:-.035em;color:var(--pine)}
+@media (min-width:980px){.sec{padding:104px var(--gutter)}}
+
+/* ---------- 푸는 방법: 차례가 있는 세 걸음(숫자가 곧 순서) ---------- */
+.steps{display:grid;gap:44px;margin-top:32px;counter-reset:step}
+.step{display:grid;gap:18px;align-content:start;min-width:0}
+.step-t{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:start}
+.step-t::before{counter-increment:step;content:counter(step);grid-row:1/3;min-width:.56em;font:700 3rem/.92 var(--num);color:var(--flag)}
+.step h3{font:700 1.32rem/1.35 var(--serif);letter-spacing:-.03em;color:var(--pine)}
+.step p{grid-column:2;margin-top:6px;font-size:1rem;line-height:1.65;color:#3d4a42}
+/* 푸는 화면의 한 조각을 그대로 보여 주는 그림(누를 수 없다) */
+.demo{align-self:start;min-width:0;padding:18px 16px;border-radius:var(--r-lg);background:var(--card);border:1px solid var(--rule);box-shadow:var(--shadow);pointer-events:none;-webkit-user-select:none;user-select:none}
+.demo-q{margin-bottom:14px;font:700 1.08rem/1.5 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.demo .opt{box-shadow:none}
+.demo .opt+.opt{margin-top:10px}
+.demo .refs{margin-top:0;padding-top:0;border-top:0}
+.demo-list{display:grid;gap:8px;margin-bottom:14px}
+.demo-list li{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start;padding:12px 14px 12px 10px;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;font-weight:500;font-size:.94rem;line-height:1.5}
+.demo-list li.no{border-color:#f1cfcb}
+.demo-list i{font:700 1.46rem/1.2 var(--serif);font-style:normal;text-align:center;color:var(--flag)}
+.demo-list li.ok i{color:var(--fairway)}
+@media (min-width:980px){
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 44px;margin-top:44px}
+  @supports (grid-template-rows:subgrid){
+    /* 세 걸음의 글 높이가 달라도 아래 그림의 윗선을 맞춘다 */
+    .step{grid-row:span 2;grid-template-rows:subgrid}
+  }
+}
+
+/* ---------- 문제 구성: 시험지 표지 ---------- */
+.inside{background:var(--turf)}
+.two{display:grid;gap:30px}
+.facts{display:grid;gap:12px;margin-top:22px}
+.facts li{position:relative;padding-left:24px;font-size:1rem;line-height:1.62}
+.facts li::before{content:"";position:absolute;left:1px;top:.5em;width:10px;height:10px;border-radius:50%;border:2.5px solid var(--flag)}
+.basis{margin-top:14px}
+.basis ul{display:grid;gap:8px;margin-top:2px;padding:2px 0 2px 16px;border-left:2px solid var(--edge);font-size:.86rem;line-height:1.6;color:#3d4a42}
+.cover{min-width:0;padding:26px 20px 22px;border-radius:var(--r-lg);background:var(--card);border:1px solid var(--rule);box-shadow:var(--shadow)}
+.cover table{width:100%;border-collapse:collapse}
+.cover caption{padding-bottom:14px;text-align:left;font:900 1.2rem/1.35 var(--serif);letter-spacing:-.03em;color:var(--pine)}
+.cover tr{border-top:1px solid var(--rule)}
+.cover th{padding:13px 0;text-align:left;font-weight:700;font-size:1rem;white-space:nowrap}
+.cover td.b{width:44%;padding:0 12px}
+.cover td.b span{display:block;height:8px;border-radius:var(--r-pill);background:rgba(28,107,65,.14);overflow:hidden}
+.cover td.b i{display:block;height:100%;border-radius:var(--r-pill);background:var(--fairway)}
+.cover td.n{width:2.6em;text-align:right;font:700 1.9rem/1 var(--num);color:var(--fairway)}
+.cover tfoot tr{border-top:2px solid var(--pine)}
+.cover tfoot td.n{font-size:2.5rem;color:var(--flag)}
+.kinds{margin-top:14px;font-size:.86rem;font-weight:500;color:var(--muted)}
+@media (min-width:980px){
+  .two{grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:72px;align-items:center}
+  .cover{padding:36px 34px 30px}
+}
+
+/* ---------- 맞는 분: 사진 한 장 + 두 목록(상자 없이 선 하나로 나눈다) ---------- */
+.fit-cols{display:grid;gap:28px;margin-top:28px}
+.fit-photo{position:relative;margin:0;border-radius:var(--r-lg);overflow:hidden;background:var(--turf)}
+.fit-photo img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:30% 50%}
+.fit-photo figcaption{position:absolute;right:14px;bottom:10px;font-size:.72rem;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.fit-list+.fit-list{margin-top:26px;padding-top:26px;border-top:1px solid var(--line)}
+.fit-list h3{margin-bottom:10px;font:700 1.2rem/1.35 var(--serif);letter-spacing:-.03em;color:var(--pine)}
+.fit-list li{display:grid;grid-template-columns:34px 1fr;gap:6px;align-items:start;padding:7px 0;font-size:1rem;line-height:1.58}
+.fit-list i{font:700 1.46rem/1.15 var(--serif);font-style:normal;text-align:center;color:var(--flag)}
+.fit-list.no i{color:var(--muted)}
+@media (min-width:980px){
+  .fit-cols{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;margin-top:40px;align-items:stretch}
+  .fit-photo img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+  .fit-lists{padding:8px 0}
+}
+
+/* ---------- 카톡으로 매일 받기 신청 ----------
+   짙은 녹색 판 하나에 글(왼쪽)과 카톡 예시(오른쪽) — 무료 문제 풀기와는 다른 이야기(따로 받는 것)라서 판으로 구분한다.
+   예시의 문제 글은 은행 그대로. 카톡 화면을 흉내 내지 않고 우리 색으로 그린다. */
+.sec.daily{padding-top:0}
+.daily-panel{display:grid;gap:30px;padding:30px 20px 24px;border-radius:var(--r-lg);background:var(--pine);color:#fff;background-image:repeating-linear-gradient(116deg,rgba(255,255,255,.035) 0 26px,transparent 26px 52px)}
+.daily-copy,.talk{min-width:0}
+/* 머리말은 여기 한 곳에만 — 제목이 말하지 않는 것(지금 상태)을 알린다 */
+.kicker{display:inline-flex;align-items:center;gap:12px;margin-bottom:12px;font-size:.86rem;font-weight:700;color:var(--sun)}
+.kicker::before{content:"";width:34px;height:2px;background:var(--sun);flex:none}
+.sec.daily h2{color:#fff}
+.daily-lead{margin-top:14px;font-size:1.08rem;line-height:1.66;opacity:.94}
+.daily-points{display:grid;gap:10px;margin:20px 0 24px}
+.daily-points li{position:relative;padding-left:20px;font-size:1rem;line-height:1.58}
+.daily-points li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--sun)}
+.daily-note{margin-top:12px;font-size:.86rem;line-height:1.55;opacity:.86}
+.daily-warn{margin-top:12px;padding:12px 14px;border:1px dashed rgba(255,255,255,.55);border-radius:var(--r-md);font-size:.86rem;line-height:1.55}
+.daily-warn b{display:block;color:var(--sun)}
+.talk-in{display:grid;gap:8px;justify-items:start;padding:18px 16px 22px;border-radius:var(--r-lg);background:var(--turf);color:var(--ink)}
+.talk-from{display:flex;align-items:center;gap:8px;font-size:.86rem;font-weight:700;color:var(--pine)}
+.talk-from i{display:grid;place-items:center;width:36px;height:36px;border-radius:var(--r-md);background:var(--pine);color:#fff}
+.talk-from svg{width:22px;height:22px}
+.bub{max-width:calc(100% - 44px);margin-left:44px;padding:11px 14px;border-radius:4px var(--r-md) var(--r-md) var(--r-md);background:#fff;font-size:1rem;line-height:1.5}
+.bub.card{width:calc(100% - 44px);padding:0;border-radius:var(--r-md);overflow:hidden}
+.bub-k{padding:9px 14px;background:var(--sun);color:var(--sun-ink);font-size:.86rem;font-weight:700}
+.bub-q{padding:14px 14px 12px;font:700 1.08rem/1.5 var(--serif);letter-spacing:-.02em}
+.bub-btn{display:block;margin:0 14px 14px;padding:12px;border-radius:var(--r-md);background:var(--pine);color:#fff;text-align:center;font-weight:700;font-size:.94rem}
+.talk-note{margin-top:12px;font-size:.86rem;line-height:1.5;opacity:.86}
+@media (min-width:980px){
+  .daily-panel{grid-template-columns:minmax(0,1.08fr) minmax(0,.8fr);gap:64px;align-items:center;padding:60px 56px 54px}
+  .daily-copy .btn{display:inline-flex;width:auto;min-width:300px;padding:10px 34px}
+  .daily-lead{font-size:1.2rem}
+  .talk-in{padding:26px 22px 30px}
+}
+
+/* ---------- 자주 묻는 질문: 선으로만 나눈 목록 ---------- */
+.faq{background:var(--mist)}
+.faq-list{max-width:860px;margin-top:24px;border-top:1px solid var(--edge)}
+.faq-list details{border-bottom:1px solid var(--edge)}
+.faq-list summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:68px;padding:14px 4px;cursor:pointer;font-weight:700;font-size:1.08rem;line-height:1.45;color:var(--pine)}
+.faq-list summary::after{content:"";flex:none;width:11px;height:11px;margin:0 6px 4px 0;border-right:2.5px solid var(--fairway);border-bottom:2.5px solid var(--fairway);transform:rotate(45deg);transition:transform .2s}
+.faq-list details[open] summary::after{margin-bottom:-6px;transform:rotate(-135deg)}
+@media (hover:hover){.faq-list summary:hover{color:var(--fairway)}}
+.faq-list p{max-width:40em;padding:0 4px 24px;font-size:1rem;line-height:1.72;color:#3d4a42}
+@media (min-width:980px){
+  .faq .sec-in{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:64px;align-items:start}
+  .faq-list{margin-top:6px;max-width:none}
+}
+
+/* ---------- 마지막 ---------- */
+.last{position:relative;isolation:isolate;overflow:hidden;padding:104px var(--gutter) 70px;background:var(--pine);color:#fff}
+.last>.bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.last::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,22,14,.5) 0%,rgba(5,22,14,.62) 45%,rgba(5,22,14,.9) 100%)}
+.last .stock{max-width:1120px;margin:26px auto 0}
+.last h2{font:900 clamp(1.9rem,4vw,3rem)/1.22 var(--serif);letter-spacing:-.035em}
+.last p{margin:14px 0 26px;font-size:1.08rem;opacity:.94}
+.last .btn{max-width:340px}
+@media (min-width:980px){
+  .last{padding-top:150px;padding-bottom:96px}
+  .last>.bg{object-position:50% 42%}
+  .last::after{background:linear-gradient(180deg,rgba(5,22,14,.3) 0%,rgba(5,22,14,0) 30%,rgba(5,22,14,.55) 100%),linear-gradient(95deg,rgba(5,22,14,.9) 0%,rgba(5,22,14,.62) 42%,rgba(5,22,14,.1) 78%)}
+}
+.foot{padding:30px var(--gutter) calc(30px + env(safe-area-inset-bottom));background:#071d14;color:rgba(255,255,255,.84);font-size:.86rem;line-height:1.7}
+.foot b{color:#fff}
+.foot-links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:8px}
+.foot-links a{display:inline-flex;align-items:center;min-height:48px;color:#fff;font-weight:700;text-underline-offset:4px}
+.credits{margin-top:4px}
+.credits summary{color:#fff}
+.credits p{margin-bottom:6px;opacity:.9}
+.credits li{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}
+.credits a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;color:#fff;font-weight:700;text-underline-offset:4px}
+@media (min-width:980px){.foot{padding-top:36px;padding-bottom:36px}}
