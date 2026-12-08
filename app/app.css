@@ -200,6 +200,7 @@ body.playing #view{padding-bottom:0}
 .today.closed .st{color:#8e1f1a}
 .today.closed .st::before{background:var(--flag);box-shadow:0 0 0 5px rgba(210,51,45,.18)}
 .today p{font-size:.88rem;color:var(--muted);margin-top:8px}
+.today p.why{font-size:1.02rem;line-height:1.65;color:var(--ink)}
 .today a{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:700;font-size:.92rem}
 .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
 .quick a,.quick button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:4px 0;border:0;background:transparent;text-decoration:none;color:var(--ink);font-weight:700;font-size:.8rem;line-height:1.25;text-align:center}

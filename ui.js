@@ -80,3 +80,24 @@
     update();
   });
 })();
+
+/* 문 닫은 구장(data/closures.json): 닫는 기간 안이면 알약에 휴장 안내를, 기간이 지나면 평소 요일 표시로 되돌리고 띠를 감춘다. */
+(function () {
+  'use strict';
+  var d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul' }));
+  var iso = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  document.querySelectorAll('[data-alert]').forEach(function (e) {
+    var from = e.getAttribute('data-from'), until = e.getAttribute('data-until'), weekly = e.getAttribute('data-weekly');
+    function show(text, cls) { e.textContent = text; e.className = cls; }
+    if ((!from || iso >= from) && (!until || iso <= until)) return show(e.getAttribute('data-alert'), 'pill closed');
+    if (weekly === null) return show(e.getAttribute('data-static'), 'pill');
+    var off = weekly.split(',').filter(Boolean).map(Number);
+    if (!off.length) return show('쉬는 날 확인 중', 'pill');
+    if (off.indexOf(d.getDay()) >= 0) return show('오늘 정기 휴무', 'pill closed');
+    show('오늘 정기 휴무 아님', 'pill open');
+  });
+  document.querySelectorAll('.closed-now').forEach(function (e) {
+    var until = e.getAttribute('data-until');
+    if (until && iso > until) e.hidden = true;
+  });
+})();

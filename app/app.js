@@ -100,7 +100,11 @@
   }
 
   // ---------- 오늘 쉬는지 (요일로만) ----------
+  // 문 닫은 구장(data/closures.json): upto = 끝나기 전의 안내(시작 전 포함), closedNow = 오늘이 닫는 기간 안
+  function upto(c) { var x = c.closedNow; return x && (!x.until || ymd(now()) <= x.until) ? x : null; }
+  function closedNow(c) { var x = upto(c); return x && (!x.from || ymd(now()) >= x.from) ? x : null; }
   function todayPill(c) {
+    if (closedNow(c)) return ['closed', c.closedNow.label];
     if (c.offKind === 'none') return ['open', '정기 휴장 요일 없음'];
     if (c.offKind === 'text') return ['', (c.offOrd ? '조례상 휴관: ' : '정기 휴무: ') + c.offLabel];
     if (c.offKind === 'days') return c.off.indexOf(now().getDay()) >= 0 ? ['closed', c.offOrd ? '오늘 조례상 휴관일' : '오늘 정기 휴무'] : ['open', '오늘 정기 휴무 아님'];
@@ -122,7 +126,8 @@
   }
   function vCard(c, dist) {
     var p = todayPill(c), rib, warn = false;
-    if (p[0] === 'closed') { rib = '오늘은 정기 휴무일이에요'; warn = true; }
+    if (closedNow(c)) { rib = c.closedNow.label + ' — 눌러서 확인하세요'; warn = true; }
+    else if (p[0] === 'closed') { rib = '오늘은 정기 휴무일이에요'; warn = true; }
     else if (isStale(c)) { rib = '확인한 지 ' + STALE_DAYS + '일이 넘었어요 — 전화로 확인'; warn = true; }
     else rib = '공식 자료 ' + sdate(c.ckMax) + ' 확인';
     return '<li class="course"><a href="#/c/' + esc(c.id) + '"><div class="ph"><span class="pill ' + p[0] + '">' + esc(p[1]) + '</span>' +
@@ -190,6 +195,7 @@
       if (q && norm(c.name + c.alias.join('') + c.sido + c.sgg + c.addr).indexOf(q) < 0) return false;
       if (S.f.free && !isFreeNow(c)) return false;
       if (S.f.walkin && c.visitor !== 'walkin') return false;
+      if (S.f.open && closedNow(c)) return false;
       if (S.f.open && !(c.offKind === 'none' || (c.offKind === 'days' && c.off.indexOf(today) < 0))) return false;
       return true;
     }
@@ -286,6 +292,9 @@
     else if (c.offKind === 'text') msg = (c.offOrd ? '조례상 휴관일은 ' : '정기 휴무는 ') + c.offLabel + (c.offOrd && c.offLabel.indexOf('확인') < 0 ? ' — 실제로 쉬는지는 확인 중' : '');
     else msg = '쉬는 날은 아직 확인 중이에요';
     var url = c.closure || c.notice || c.official;
+    var a = upto(c);
+    if (a) return '<section class="today closed"><p class="st">' + esc(a.label) + '</p><p class="why">' + esc(a.text) + '</p>' +
+      (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + (c.closure ? '휴장 안내 보기' : (c.notice ? '운영 공지 보기' : '운영기관 안내 보기')) + ' ↗</a>' : '') + '</section>';
     return '<section class="today ' + p[0] + '"><p class="st">' + esc(msg) + '</p><p>' + (c.offKind === 'text' ? '오늘(' + w + ')이 해당하는지 확인하세요. ' : '') + '비·행사·잔디 보호로 쉬는 날은 요일로 알 수 없으니 공지를 확인하세요.</p>' +
       (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + (c.closure ? '휴장 안내 보기' : (c.notice ? '운영 공지 보기' : '운영기관 안내 보기')) + ' ↗</a>' : '') + '</section>';
   }
