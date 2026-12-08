@@ -1,7 +1,7 @@
 /* 이지파크 앱 — 인터넷이 안 되는 구장에서도 열리게 앱 파일을 기기에 보관한다.
    판 번호(VERSION)는 build_app.py 가 파일 내용으로 계산해 넣는다. 내용이 바뀌면 판이 바뀌고, 옛 보관분은 지운다.
    앱 폴더 밖(홈페이지 글)은 건드리지 않는다. */
-var VERSION = '3b0843919064';
+var VERSION = 'a51a0efc048e';
 var CACHE = 'easypark-app-' + VERSION;
 var FILES = ["./", "app.css", "app.js", "apple-touch-icon.png", "data.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "img/band.jpg", "img/hero.jpg", "img/play.jpg", "img/score.jpg", "manifest.webmanifest", "privacy.html"];
 var SCOPE = new URL('./', self.location.href).pathname;
