@@ -113,9 +113,9 @@
   function feeLive(c) { return !(c.feeUntil && c.feeUntil < ymd(now())); }       // 기간 한정 요금이 끝났으면 '확인 중'
   function isFreeNow(c) { return c.fee === 'free' && feeLive(c); }
   var VIS = { walkin: '예약 없이', book: '미리 예약', unknown: '확인 중' };
-  function feeDd(n) {
+  function feeDd(n, unit) {
     if (n === 0) return '<dd class="free">무료</dd>';
-    if (typeof n === 'number') return '<dd><b>' + n.toLocaleString('ko-KR') + '</b>원</dd>';
+    if (typeof n === 'number') return '<dd>' + (unit ? esc(unit) + ' ' : '') + '<span style="white-space:nowrap"><b>' + n.toLocaleString('ko-KR') + '</b>원</span></dd>';
     return '<dd class="wait">확인 중</dd>';
   }
 
@@ -133,10 +133,10 @@
     return '<li class="course"><a href="#/c/' + esc(c.id) + '"><div class="ph"><span class="pill ' + p[0] + '">' + esc(p[1]) + '</span>' +
       '<span class="loc">' + esc(c.sido + ' ' + c.sgg) + '</span><h3>' + esc(c.name) + '</h3>' +
       (c.holes ? '<span class="holes"><b>' + c.holes + '</b>홀</span>' : '') + '</div>' +
-      '<dl class="facts"><div><dt>' + esc(c.who) + '</dt>' + feeDd(feeLive(c) ? c.lfee : null) + '</div>' +
+      '<dl class="facts"><div><dt>' + esc(c.who) + '</dt>' + feeDd(feeLive(c) ? c.lfee : null, c.lunit) + '</div>' +
       (c.vfee == null && c.visitor === 'unknown'          // 타지역 요금·이용 방법을 둘 다 모르면 한 칸으로
         ? '<div style="grid-column:span 2"><dt>타지역 주민</dt><dd class="wait">요금·이용 방법 확인 중</dd></div></dl>'
-        : '<div><dt>타지역</dt>' + feeDd(c.vfee) + '</div>' +
+        : '<div><dt>타지역</dt>' + feeDd(c.vfee, c.vunit) + '</div>' +
           '<div><dt>타지역 이용</dt><dd' + (c.visitor === 'unknown' ? ' class="wait"' : '') + '>' + VIS[c.visitor] + '</dd></div></dl>') +
       '<div class="ribbon' + (warn ? ' warn' : '') + '"><span>' + esc(rib) + '</span>' + (dist != null ? '<em>여기서 ' + distText(dist) + '</em>' : '') + '</div></a>' +
       favBtn(c.id, c.name) + '</li>';
