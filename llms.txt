@@ -4,6 +4,32 @@
 
 모든 글은 공식 자료(시청·구청·시설공단·조례·대한파크골프협회)로 확인했고, 글마다 확인일이 있습니다. 확인하지 못한 내용은 '확인 중'으로 표시합니다.
 
+## 먼저 볼 곳
+
+- [파크골프장 자주 묻는 질문](https://sogalbi.github.io/faq/): 무료 구장·이용료·타지역 이용·예약·쉬는 요일을 확인한 구장 407곳 기준으로 답합니다
+- [이지파크 소개 — 확인 방법·정정 이력](https://sogalbi.github.io/about/): 무엇을 공식 자료로 보는지, 표시 읽는 법, 고친 기록
+
+## 지역별 구장 목록
+
+- [창원 파크골프장](https://sogalbi.github.io/changwon/): 구장 10곳의 이용료·타지역 요금·정기 휴무를 한 줄씩
+- [부산 파크골프장](https://sogalbi.github.io/busan/): 구장 17곳의 이용료·타지역 요금·정기 휴무를 한 줄씩
+- [울산 파크골프장](https://sogalbi.github.io/ulsan/): 구장 7곳의 이용료·타지역 요금·정기 휴무를 한 줄씩
+- [경남 파크골프장](https://sogalbi.github.io/gyeongnam/): 구장 97곳의 이용료·타지역 요금·정기 휴무를 한 줄씩
+- [서울 파크골프장](https://sogalbi.github.io/seoul/): 구장 23곳의 이용료·타지역 요금·정기 휴무를 한 줄씩
+- [대구 파크골프장](https://sogalbi.github.io/daegu/): 구장 21곳의 이용료·타지역 요금·정기 휴무를 한 줄씩
+- [경기 파크골프장](https://sogalbi.github.io/gyeonggi/): 구장 23곳의 이용료·타지역 요금·정기 휴무를 한 줄씩
+- [제주 파크골프장](https://sogalbi.github.io/jeju/): 구장 12곳의 이용료·타지역 요금·정기 휴무를 한 줄씩
+- [인천 파크골프장](https://sogalbi.github.io/incheon/): 구장 8곳의 이용료·타지역 요금·정기 휴무를 한 줄씩
+- [광주 파크골프장](https://sogalbi.github.io/gwangju/): 구장 8곳의 이용료·타지역 요금·정기 휴무를 한 줄씩
+- [대전 파크골프장](https://sogalbi.github.io/daejeon/): 구장 3곳의 이용료·타지역 요금·정기 휴무를 한 줄씩
+- [세종 파크골프장](https://sogalbi.github.io/sejong/): 구장 6곳의 이용료·타지역 요금·정기 휴무를 한 줄씩
+- [강원 파크골프장](https://sogalbi.github.io/gangwon/): 구장 32곳의 이용료·타지역 요금·정기 휴무를 한 줄씩
+- [충북 파크골프장](https://sogalbi.github.io/chungbuk/): 구장 17곳의 이용료·타지역 요금·정기 휴무를 한 줄씩
+- [충남 파크골프장](https://sogalbi.github.io/chungnam/): 구장 19곳의 이용료·타지역 요금·정기 휴무를 한 줄씩
+- [전북 파크골프장](https://sogalbi.github.io/jeonbuk/): 구장 13곳의 이용료·타지역 요금·정기 휴무를 한 줄씩
+- [전남 파크골프장](https://sogalbi.github.io/jeonnam/): 구장 35곳의 이용료·타지역 요금·정기 휴무를 한 줄씩
+- [경북 파크골프장](https://sogalbi.github.io/gyeongbuk/): 구장 66곳의 이용료·타지역 요금·정기 휴무를 한 줄씩
+
 ## 구장별 이용 안내
 
 - [안동댐파크골프장 — 조례상 무료, 매월 15일·말일 휴장, 예약·타지역 이용은 확인 중 (2026년 11월)](https://sogalbi.github.io/gyeongbuk/andong-dam/): 이용료는 무료예요 — 안동시 조례 요금표의 '파크골프장' 줄 기준이에요
